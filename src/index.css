@@ -1,0 +1,43 @@
+:root {
+  /* Set base font size and colors for modern browsers */
+  font-family: 'Inter', 'system-ui', Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Global dark theme defaults */
+  color-scheme: dark; 
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #121212;
+}
+
+body {
+  /* Remove default browser padding and margin */
+  margin: 0;
+  padding: 0;
+  /* Use the App.css container for layout, but ensure the body takes up minimum viewport height */
+  min-height: 100vh;
+  /* Smooth scrolling for a professional feel */
+  scroll-behavior: smooth;
+}
+
+#root {
+  /* Ensure the root div takes the full screen size */
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Basic link styling */
+a {
+  font-weight: 500;
+  color: #8ab4f8; 
+  text-decoration: inherit;
+}
+a:hover {
+  color: #6495ed;
+}
+
+/* Ensure images scale correctly */
+img {
+  max-width: 100%;
+  height: auto;
+}

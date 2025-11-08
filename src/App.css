@@ -1,0 +1,206 @@
+/* --- Global Styles and Typography --- */
+:root {
+    --color-primary: #5c6bc0; /* Indigo/Soft Blue */
+    --color-secondary: #00bcd4; /* Cyan/Teal for highlights */
+    --color-background: #121212; /* Very dark background */
+    --color-surface: #1e1e1e; /* Card/Input background */
+    --color-text: #e0e0e0; /* Light gray text */
+    --color-text-muted: #9e9e9e; /* Muted text */
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', 'system-ui', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    min-height: 100vh;
+}
+
+/* --- Main Layout --- */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* --- Left Column: Dynamic Visual Section --- */
+.visual-section {
+    flex: 1.5; 
+    background-image: url('https://placehold.co/1200x900/1e1e1e/888888?text=Travel+Visual'); 
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px;
+    color: var(--color-text);
+    position: relative;
+    box-shadow: inset -5px 0 10px rgba(0, 0, 0, 0.4); /* Inner shadow for depth */
+}
+
+.visual-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4); /* Dark overlay */
+    z-index: 1;
+}
+
+.welcome-text, .weather-status-box {
+    z-index: 2; /* Bring text above the overlay */
+}
+
+.welcome-text h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+
+.weather-status-box {
+    background-color: rgba(30, 30, 30, 0.7);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 3px solid var(--color-secondary);
+}
+
+/* --- Right Column: Form and Interaction Area --- */
+.form-container {
+    flex: 1; 
+    background-color: var(--color-surface);
+    padding: 40px;
+    overflow-y: auto;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.ai-title {
+    font-size: 2rem;
+    color: var(--color-primary); 
+    margin-bottom: 5px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* --- Form Elements --- */
+.input-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+label {
+    font-weight: 500;
+    color: var(--color-text);
+    display: block;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #444;
+    border-radius: 4px;
+    background-color: #242424;
+    color: var(--color-text);
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+}
+
+button {
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background-color: #4a57a1; 
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* --- Results Area --- */
+.results-area {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+}
+
+.itinerary-card {
+    background-color: #242424;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--color-primary);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.itinerary-output p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+    color: var(--color-text);
+}
+
+.itinerary-output strong {
+    color: var(--color-secondary);
+    display: block;
+    margin-top: 15px;
+    font-size: 1.1em;
+}
+
+.error-message {
+    color: #ff6347;
+    font-weight: bold;
+    padding: 15px;
+    background-color: #3b1e1e;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.save-button {
+    background-color: var(--color-secondary);
+    margin-top: 15px;
+    width: 100%;
+}
+
+.save-button:hover:not(:disabled) {
+    background-color: #008c99;
+}
+
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 900px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .visual-section {
+        display: none; /* Hide the visual section on small screens */
+    }
+
+    .form-container {
+        flex: auto;
+        min-height: 100vh;
+        padding: 20px;
+    }
+}
